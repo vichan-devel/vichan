@@ -13,10 +13,8 @@
 
 {% if mod|hasPermission(config.mod.view_notes) %}
 	<fieldset id="notes">
-		<legend>
-			{% set notes_length = notes|length %}
-			<legend>{{ notes_length }} {% trans %}note on record{% plural notes_length %}notes on record{% endtrans %}</legend>
-		</legend>
+		{% set notes_length = notes|length %}
+		<legend>{{ notes_length }} {% trans %}note on record{% plural notes_length %}notes on record{% endtrans %}</legend>
 
 		{% if notes|length > 0 %}
 			<table class="modlog">
@@ -85,15 +83,15 @@
 {% if bans|length > 0 and mod|hasPermission(config.mod.view_ban) %}
 	<fieldset id="bans">
 		{% set bans_length = bans|length %}
-		<legend>{{ bans_length }} {% trans %}ban on record{% plural notes_length %}bans on record{% endtrans %}</legend>
+		<legend>{{ bans_length }} {% trans %}ban on record{% plural bans_length %}bans on record{% endtrans %}</legend>
 
 		{% for ban in bans %}
 			<form action="" method="post" style="text-align:center">
 				<input type="hidden" name="token" value="{{ security_token }}">
 				{% include 'mod/ban_history.html' %}
 				<input type="hidden" name="ban_id" value="{{ ban.id }}">
-				<input type="submit" name="unban" value="{% trans 'Remove ban' %}">
-				<input type="submit" name="edit_ban" value="{% trans 'Edit ban' %}">
+				<input type="submit" name="unban" value="{% trans 'Remove ban' %}"{% if not mod|hasPermission(config.mod.unban) %} disabled{% endif %}>
+				<input type="submit" name="edit_ban" value="{% trans 'Edit ban' %}"{% if not mod|hasPermission(config.mod.edit_ban) %} disabled{% endif %}>
 			</form>
 		{% endfor %}
 	</fieldset>
